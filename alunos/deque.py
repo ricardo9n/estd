@@ -22,7 +22,6 @@ class DequeArray:
     def is_empty(self):
         return self._tamanho == 0
 
-
     def size(self):
         return self._tamanho
 
@@ -39,6 +38,8 @@ class DequeArray:
         self._inicio = 0                          
 
     def add_first(self, e):
+        if self._tamanho >= len(self._dados)-1:
+            self._altera_tamanho(len(self._dados)*2)
         if self.is_empty():
             self._dados[self._inicio] = e
         else:
@@ -49,6 +50,8 @@ class DequeArray:
 
 
     def add_last(self, e):
+        if self._tamanho >= len(self._dados)-1:
+            self._altera_tamanho(len(self._dados)*2)
         if self.is_empty():
             self._dados[self._final] = e
         else:
@@ -66,6 +69,7 @@ class DequeArray:
         self._dados[self._inicio] = None 
         self._inicio = (self._inicio + 1) % len(self._dados)
         self._tamanho-=1
+
         return removido 
 
 
@@ -77,6 +81,7 @@ class DequeArray:
         self._dados[self._final] = None 
         self._tamanho-=1
         self._final = (self._inicio + self._tamanho - 1) % len(self._dados)
+
         return removido
 
 

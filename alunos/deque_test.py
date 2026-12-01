@@ -77,7 +77,7 @@ def teste_reutilizacao_depois_de_esvaziar():
 
     d.add_first(20)
 
-    assert d.size() == 1, "reutilização: tamanho incorreto"
+    assert( d.size() == 1, "reutilização: tamanho incorreto")
     assert d.first() == 20, "reutilização: first() incorreto"
     assert d.last() == 20, "reutilização: last() incorreto depois de esvaziar o deque"
 
